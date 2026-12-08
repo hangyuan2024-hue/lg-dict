@@ -1,0 +1,32 @@
+{
+  "name": "lg-dict",
+  "version": "1.0.0",
+  "description": "大模型和本机之间的通用语言字典（lg.dict/1）：8 个原子交互原语 + 通用状态词 + [描述]；「是哪一个」交给本地视觉语言模型认，字典里没有任何软件档案和规则",
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "dict",
+    "schema",
+    "examples",
+    "SPEC.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.js",
+    "prompt": "node -e \"console.log(require('./src').prompt())\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "gui-agent",
+    "computer-use",
+    "dsl",
+    "lg.world",
+    "vlm",
+    "ui-tars"
+  ],
+  "author": "钟杭远",
+  "license": "MIT"
+}

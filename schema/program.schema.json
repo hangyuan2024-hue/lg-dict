@@ -1,0 +1,365 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "lg.dict/1 程序",
+ "type": "object",
+ "required": [
+  "steps"
+ ],
+ "properties": {
+  "dict": {
+   "const": "lg.dict/1"
+  },
+  "goal": {
+   "type": "string"
+  },
+  "vars": {
+   "type": "object"
+  },
+  "steps": {
+   "$ref": "#/$defs/steps"
+  }
+ },
+ "$defs": {
+  "steps": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/step"
+   }
+  },
+  "step": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "do"
+     ],
+     "properties": {
+      "do": {
+       "enum": [
+        "click",
+        "double",
+        "right",
+        "drag",
+        "keys",
+        "type",
+        "scroll",
+        "wait",
+        "open",
+        "focus",
+        "do",
+        "check",
+        "read",
+        "say",
+        "ask",
+        "stop"
+       ]
+      },
+      "app": {
+       "type": "string"
+      },
+      "target": {
+       "$ref": "#/$defs/target"
+      },
+      "to": {
+       "$ref": "#/$defs/target"
+      },
+      "into": {
+       "$ref": "#/$defs/target"
+      },
+      "text": {
+       "type": "string"
+      },
+      "enter": {
+       "type": "boolean"
+      },
+      "keys": {
+       "type": "string"
+      },
+      "times": {
+       "type": "integer"
+      },
+      "dir": {
+       "enum": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ]
+      },
+      "amount": {
+       "type": "integer"
+      },
+      "until": {
+       "$ref": "#/$defs/cond"
+      },
+      "seconds": {
+       "type": "number"
+      },
+      "cond": {
+       "$ref": "#/$defs/cond"
+      },
+      "goal": {
+       "type": "string"
+      },
+      "max": {
+       "type": "integer"
+      },
+      "choices": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "expect": {
+       "$ref": "#/$defs/cond"
+      },
+      "timeout": {
+       "type": "number"
+      },
+      "risk": {
+       "enum": [
+        "low",
+        "high"
+       ]
+      },
+      "else": {
+       "$ref": "#/$defs/steps"
+      },
+      "as": {
+       "type": "string",
+       "pattern": "^\\$"
+      },
+      "ext": {
+       "type": "object"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "if",
+      "then"
+     ],
+     "properties": {
+      "if": {
+       "$ref": "#/$defs/cond"
+      },
+      "then": {
+       "$ref": "#/$defs/steps"
+      },
+      "else": {
+       "$ref": "#/$defs/steps"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "repeat",
+      "max"
+     ],
+     "properties": {
+      "repeat": {
+       "$ref": "#/$defs/steps"
+      },
+      "until": {
+       "$ref": "#/$defs/cond"
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 50
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "try"
+     ],
+     "properties": {
+      "try": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/steps"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "par"
+     ],
+     "properties": {
+      "par": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "steps"
+        ],
+        "properties": {
+         "lane": {
+          "type": "string"
+         },
+         "app": {
+          "type": "string"
+         },
+         "steps": {
+          "$ref": "#/$defs/steps"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "target": {
+   "type": "object",
+   "properties": {
+    "desc": {
+     "type": "string"
+    },
+    "text": {
+     "type": "object",
+     "properties": {
+      "is": {
+       "type": "string"
+      },
+      "has": {
+       "type": "string"
+      },
+      "re": {
+       "type": "string"
+      }
+     },
+     "minProperties": 1,
+     "maxProperties": 1
+    },
+    "states": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "enabled",
+       "disabled",
+       "selected",
+       "checked",
+       "unchecked",
+       "expanded",
+       "collapsed",
+       "focused",
+       "hover",
+       "empty",
+       "busy",
+       "playing",
+       "new",
+       "ad"
+      ]
+     }
+    },
+    "nth": {
+     "type": "integer"
+    },
+    "ext": {
+     "type": "object"
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "desc"
+     ]
+    },
+    {
+     "required": [
+      "text"
+     ]
+    }
+   ]
+  },
+  "cond": {
+   "type": "object",
+   "required": [
+    "c"
+   ],
+   "properties": {
+    "c": {
+     "enum": [
+      "appear",
+      "gone",
+      "text",
+      "becomes",
+      "focused",
+      "overlay",
+      "sound",
+      "music",
+      "silent",
+      "settled",
+      "changed",
+      "title",
+      "value",
+      "not",
+      "and",
+      "or"
+     ]
+    },
+    "target": {
+     "$ref": "#/$defs/target"
+    },
+    "text": {
+     "type": "string"
+    },
+    "state": {
+     "enum": [
+      "enabled",
+      "disabled",
+      "selected",
+      "checked",
+      "unchecked",
+      "expanded",
+      "collapsed",
+      "focused",
+      "hover",
+      "empty",
+      "busy",
+      "playing",
+      "new",
+      "ad"
+     ]
+    },
+    "app": {
+     "type": "string"
+    },
+    "op": {
+     "enum": [
+      ">=",
+      "<=",
+      ">",
+      "<",
+      "="
+     ]
+    },
+    "value": {
+     "type": "number"
+    },
+    "not": {
+     "$ref": "#/$defs/cond"
+    },
+    "all": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cond"
+     }
+    },
+    "any": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cond"
+     }
+    }
+   }
+  }
+ }
+}
