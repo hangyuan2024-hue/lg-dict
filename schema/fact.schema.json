@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lg.fact/1",
+ "title": "一条经验：只有字典词，不带软件、不带字",
+ "type": "object",
+ "required": [
+  "do",
+  "on",
+  "effect"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "fmt": {
+   "const": "lg.fact/1"
+  },
+  "do": {
+   "enum": [
+    "click",
+    "double",
+    "right",
+    "drag",
+    "keys",
+    "type",
+    "scroll",
+    "wait"
+   ]
+  },
+  "on": {
+   "type": "string",
+   "description": "元素 + 状态词，比如「行 灰的」"
+  },
+  "effect": {
+   "type": "string",
+   "description": "弹出了一块 / 标题变了 / 响了 / 变了 / 没反应"
+  },
+  "n": {
+   "type": "integer",
+   "minimum": 1
+  }
+ }
+}

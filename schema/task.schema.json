@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lg.dict/2/task",
+ "title": "lg.dict/2 任务（云端交给本机的唯一结构，没有步骤）",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "goal"
+ ],
+ "properties": {
+  "goal": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300,
+   "description": "要做到什么，像跟人说话那样说清楚；「…记作 $名字」把读到的放上黑板，$名字 用黑板上的值"
+  },
+  "scope": {
+   "type": "string",
+   "maxLength": 60,
+   "description": "在哪个软件里做（窗口标题或软件名）；没写就是开始时最前面的窗口"
+  },
+  "done_condition": {
+   "type": "string",
+   "maxLength": 300,
+   "description": "全局终态验收条件（字典里的条件），每一拍都看；没写就信本机小模型的 GOAL_DONE"
+  }
+ }
+}

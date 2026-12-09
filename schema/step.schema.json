@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lg.step/1",
+ "title": "单步状态转移函数的一条样本（推理的输入输出也是这个样子）",
+ "type": "object",
+ "required": [
+  "fmt",
+  "goal",
+  "frame",
+  "history",
+  "output"
+ ],
+ "properties": {
+  "fmt": {
+   "const": "lg.step/1"
+  },
+  "goal": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "string",
+   "description": "世界引擎这一帧压成的字典词（第一行是窗口，后面一行一个东西：#编号 元素「字」状态词）"
+  },
+  "history": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "string"
+   },
+   "description": "最近 3 下：一行字典语 → 结果"
+  },
+  "output": {
+   "type": "string",
+   "description": "一行：点 / 双击 / 右键 / 拖 / 按 / 输入 / 滚 / 等，或者 GOAL_DONE [\"字\"] / DISMISS_MODAL"
+  },
+  "effect": {
+   "type": "string"
+  },
+  "ok": {
+   "type": "boolean"
+  }
+ }
+}

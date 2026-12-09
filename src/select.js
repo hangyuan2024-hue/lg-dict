@@ -24,7 +24,9 @@ function index(view) {
     for (const c of (kids.get(e.id) || []).slice().sort(reading)) if (c.kind !== "window") { const t = deep(c); if (t) s += (s ? " " : "") + t; }
     memo.set(e.id, s); return s;
   };
-  return { ents, byId, kids, own, deep };
+  // 还没认出来的字：text.value 是 null（lg.world/1：识别器是异步的，还在认）——自己，或者装在里面的
+  const unread = (e) => (e.kind === "text" && !!e.text && e.text.value == null) || (kids.get(e.id) || []).some((c) => c.kind !== "window" && unread(c));
+  return { ents, byId, kids, own, deep, unread };
 }
 function textScore(s, t) {
   const a = N(s); if (!a) return 0;

@@ -1,16 +1,29 @@
-// lg-dict · 大模型和本机之间的通用语言字典（lg.dict/1）
-//   大模型把用户的话翻成字典语（8 个原语 + 状态词 + [描述]）→ parse 读成程序 → check 校验 → run 一边看世界一边做；
-//   「描述的是哪一个」由执行一方的本地视觉语言模型判断（env.locate / env.decide），字典里没有任何软件、任何定位规则
+// lg-dict · 桌面视觉智能体的标准化底层交互语言（ABI，lg.dict/2）
+//   一套状态词 + 8 个原子动作原语，五个地方都只说这一种话：
+//     感官压缩      世界引擎的一帧 → 几十行字典词（frame）
+//     云端与端侧    云端只派任务 { goal, scope, done_condition }，条件用字典里的词（parseTask / prompt）
+//     本机低延迟    本机小模型 = 单步状态转移函数，输出一行字典语：1 个原子动作，或 GOAL_DONE / DISMISS_MODAL（parseAction）
+//     跨软件经验    经验只用字典词记（「行 灰的」被双击 → 弹出了一块），不带软件、不带字，换个软件照样用（frame.keyOf / lg.fact/1）
+//     微调数据规范  样本 = 目标 + 这一帧 + 最近 3 下 → 一行动作（stepfmt，lg.step/1）
+//   执行器 run 是 30 毫秒一拍的实时状态机（OODA），没有步骤列表
 "use strict";
 const V = require("./vocab");
-const { parse, parseText, parseTarget, parseCond } = require("./parse");
-const { check } = require("./check");
-const { explain } = require("./explain");
-const { run } = require("./run");
+const P = require("./parse");
+const K = require("./check");
+const E = require("./explain");
+const { parseTask } = require("./task");
+const { run, DEF } = require("./run");
 const { prompt } = require("./prompt");
+const F = require("./frame");
+const SF = require("./stepfmt");
 const select = require("./select");
+// 任务 → { ok, task, plan, errors }（plan：讲给人听的三行）
 function compile(src) {
-  try { const p = parse(src), c = check(p); return { ok: c.ok, program: p, plan: explain(p), errors: c.errors }; }
-  catch (e) { return { ok: false, program: null, plan: "", errors: [{ path: "", msg: e.message }] }; }
+  const r = parseTask(src);
+  return { ok: r.ok, task: r.task, plan: r.task ? E.task(r.task) : "", errors: r.errors };
 }
-module.exports = { SPEC: V.SPEC, VERSION: "1.0.0", vocab: V, parse, parseText, parseTarget, parseCond, check, explain, run, prompt, compile, select };
+module.exports = {
+  SPEC: V.SPEC, VERSION: "2.0.0", vocab: V,
+  parseTask, compile, parseCond: P.parseCondText, parseAction: P.parseAction, parseTarget: P.parseTarget, checkCond: K.checkCond,
+  explain: E, run, TICK: DEF.tick, prompt, frame: F.frame, keyOf: F.keyOf, step: SF, select,
+};

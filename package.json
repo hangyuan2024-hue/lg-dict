@@ -1,7 +1,7 @@
 {
   "name": "lg-dict",
-  "version": "1.0.0",
-  "description": "大模型和本机之间的通用语言字典（lg.dict/1）：8 个原子交互原语 + 通用状态词 + [描述]；「是哪一个」交给本地视觉语言模型认，字典里没有任何软件档案和规则",
+  "version": "2.0.0",
+  "description": "桌面视觉智能体的标准化底层交互语言（ABI，lg.dict/2）：一套状态词 + 8 个原子动作原语；云端只派任务 {goal, scope, done_condition}，本机 30 毫秒一拍的实时状态机（OODA）看着做",
   "main": "src/index.js",
   "files": [
     "src",
